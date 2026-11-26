@@ -21,9 +21,9 @@ class Ticket(db.Model):
     status = db.Enum(TicketStatus, nullable=False)
     creation_date = db.Column(db.DateTime(timezone=True),default= lambda: datetime.now(timezone.utc))
     requester = db.relationship("User", back_populates="tickets") # permite acessar os dados do db
-    requester_id = db.Column(db.Integer, db.ForeignKey("users.id", nullable=False)) # A coluna fisica. Vai guardar o id correspondente
+    requester_id = db.Column(db.Integer, db.ForeignKey("users.id")) # A coluna fisica. Vai guardar o id correspondente
+    categoria = db.Column(db.String(100), nullable=False)
+    tecnico_responsavel = 
 
 Solicitante
 Criador
-Técnico responsável
-Categoria

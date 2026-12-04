@@ -1,6 +1,11 @@
 from app.db.db import *
 
 class User(db.Model):
+
+    # tickets: chamados solicitados
+    # assigned_tickets: chamados atribuídos
+    # created_tickets: chamados registrados pelo usuário (ainda precisamos implementar)
+
     __tablename__ = 'users' # Boa prática para nomear a tabela explicitamente
 
     id = db.Column(db.Integer, primary_key=True)
@@ -17,5 +22,8 @@ class User(db.Model):
     permissions = db.Column(db.String(250), nullable=False, default='basic')
     tickets = db.relationship("Ticket", back_populates="requester")
 
+    # user.assigned_tickets: retorna os chamados atribuídos àquele usuário.
+    assigned_tickets = db.relationship("Ticket", back_populates="assigned_to")
+
     def __repr__(self):
-        return f'<User {self.nome}>'
+        return f'<User {self.name}>'
